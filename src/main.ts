@@ -13,7 +13,6 @@ import { initAccessRules } from "./accessRules";
 import { initRestrictedAreas } from "./restricted";
 import { initSessions } from "./sessions";
 import { initAudioWatch } from "./audioWatch";
-import { initSoundCheck } from "./soundCheck";
 import { initExtraTags, onPlayerTagsChange, playerTags } from "./extraTags";
 
 console.info('Script started successfully');
@@ -127,13 +126,6 @@ WA.onInit().then(async () => {
             allowFullScreen: false
         });
     };
-
-    // Prototype : son perdu détecté par les autres participants (tag test-son seulement).
-    try {
-        initSoundCheck(openPlan);
-    } catch (e) {
-        console.warn("[son]", e);
-    }
 
     WA.ui.actionBar.addButton({
         id: "nav-btn",
