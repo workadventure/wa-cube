@@ -14,7 +14,6 @@ import { initRestrictedAreas } from "./restricted";
 import { initSessions } from "./sessions";
 import { initAudioWatch } from "./audioWatch";
 import { initSoundCheck } from "./soundCheck";
-import { initNews } from "./news";
 import { initExtraTags, onPlayerTagsChange, playerTags } from "./extraTags";
 
 console.info('Script started successfully');
@@ -90,8 +89,6 @@ WA.onInit().then(async () => {
         console.warn("[sessions]", e);
     }
     initArrival();
-    // Cloche « Nouveautés » à côté du chat : messages et vidéos publiés par l'équipe, avec pastille tant qu'ils ne sont pas lus.
-    initNews().catch(e => console.warn("[nouveautés]", e));
     try {
         initCowork();
     } catch (e) {
